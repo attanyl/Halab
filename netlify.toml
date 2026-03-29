@@ -1,0 +1,5 @@
+[build]
+  command = "pnpm build"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"

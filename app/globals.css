@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 40 78% 97%;
+  --foreground: 24 16% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 16% 13%;
+  --primary: 14 62% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 35 49% 93%;
+  --secondary-foreground: 24 16% 13%;
+  --muted: 38 26% 90%;
+  --muted-foreground: 18 13% 36%;
+  --accent: 16 72% 92%;
+  --accent-foreground: 14 62% 38%;
+  --destructive: 6 69% 53%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 23 31% 80%;
+  --input: 23 31% 80%;
+  --ring: 14 62% 38%;
+  --radius: 1.4rem;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(192, 90, 62, 0.08), transparent 24%),
+    radial-gradient(circle at 85% 10%, rgba(239, 191, 101, 0.16), transparent 18%),
+    linear-gradient(180deg, rgba(252, 249, 244, 1), rgba(247, 243, 236, 1));
+  font-family: var(--font-sans);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 28%);
+  opacity: 1;
+  z-index: -1;
+}
+
+.arabic {
+  direction: rtl;
+  font-size: 1.45rem;
+  line-height: 1.9rem;
+  font-family: var(--font-arabic);
+}
+
+.display-heading {
+  font-family: var(--font-sans);
+}
+
+.soft-panel {
+  border: 1px solid rgba(116, 97, 71, 0.14);
+  box-shadow:
+    0 12px 0 rgba(131, 100, 62, 0.12),
+    0 18px 28px rgba(131, 100, 62, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.bounce-card {
+  border: 1px solid rgba(116, 97, 71, 0.14);
+  box-shadow:
+    0 10px 0 rgba(131, 100, 62, 0.1),
+    0 16px 28px rgba(131, 100, 62, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.bounce-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 13px 0 rgba(131, 100, 62, 0.12),
+    0 20px 32px rgba(131, 100, 62, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.mosaic-chip {
+  border: 1px solid rgba(14, 121, 109, 0.15);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(234, 247, 242, 0.96));
+  box-shadow: 0 10px 20px rgba(20, 81, 76, 0.08);
+}
+
+.app-slab {
+  border: 1px solid rgba(116, 97, 71, 0.12);
+  border-bottom-width: 4px;
+  border-radius: 1.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 28px rgba(131, 100, 62, 0.08);
+}
+
+.progress-meter {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.progress-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c05a3e 0%, #efbf65 100%);
+}
+
+.heritage-shell {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 24%),
+    linear-gradient(180deg, #fcf9f4 0%, #f7f3ec 100%);
+}
+
+.heritage-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 18rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  gap: 0.25rem;
+  background: #dcdad5;
+  box-shadow: 0 18px 48px rgba(86, 66, 61, 0.08);
+  z-index: 40;
+  overflow: hidden;
+}
+
+.heritage-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem;
+  background: rgba(252, 249, 244, 0.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(137, 114, 108, 0.1);
+}
+
+.heritage-mobile-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid rgba(137, 114, 108, 0.12);
+  background: rgba(252, 249, 244, 0.94);
+  backdrop-filter: blur(14px);
+  padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+}
+
+.heritage-panel {
+  border-radius: 2rem;
+  border: 1px solid rgba(221, 192, 185, 0.42);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 12px 28px rgba(86, 66, 61, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.heritage-raised {
+  border-radius: 1.65rem;
+  border: 1px solid rgba(221, 192, 185, 0.34);
+  background: #f6f3ee;
+  box-shadow: 0 6px 0 rgba(221, 192, 185, 0.9);
+}
+
+.pressable-button {
+  box-shadow: 0 5px 0 #7f2a12;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pressable-button:hover {
+  transform: translateY(-2px);
+}
+
+.pressable-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7f2a12;
+}
+
+.map-dots {
+  background-image: radial-gradient(circle at 2px 2px, rgba(221, 192, 185, 0.9) 1px, transparent 0);
+  background-size: 38px 38px;
+}
+
+.mosaic-hex {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+@media (min-width: 1280px) {
+  .heritage-topbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
