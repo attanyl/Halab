@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { Card, CardContent } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Learn about Lisan Halab, a community-first platform for preserving the Aleppo Arabic dialect.",
+};
 
 export default function AboutPage() {
   return (

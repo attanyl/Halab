@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpenText, Flame, Headphones, Sparkles, Star } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Your Aleppo Arabic home base for practice, review, and learning progress.",
+};
 import { LearnerShell } from "@/components/layout/learner-shell";
 import { getDashboardSummary, getLearnerLessonCards } from "@/lib/services/progress-service";
 import { samplePhrases } from "@/lib/sample-data";

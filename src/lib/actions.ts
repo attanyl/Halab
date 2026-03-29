@@ -1,9 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { hasValidEnv } from "@/lib/env";
 import { createAudioRecord } from "@/lib/services/audio-service";
 import { createLessonSubmission } from "@/lib/services/lessons-service";
+import { moderateEntity } from "@/lib/services/moderation-service";
 import { createPhraseSubmission } from "@/lib/services/phrases-service";
 import { updatePhraseProgress } from "@/lib/services/progress-service";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -150,6 +152,33 @@ export async function practicePhraseAction(formData: FormData) {
   redirect("/dashboard");
 }
 
+export async function forgotPasswordAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "");
+
+  if (!hasValidEnv) redirect("/auth/sign-in");
+
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/auth/reset-password`,
+  });
+  redirect("/auth/sign-in");
+}
+
+export async function resetPasswordAction(formData: FormData) {
+  const password = String(formData.get("password") ?? "");
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
+
+  if (!hasValidEnv) redirect("/auth/sign-in");
+
+  if (password !== confirmPassword) {
+    redirect("/auth/reset-password");
+  }
+
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.updateUser({ password });
+  redirect("/auth/sign-in");
+}
+
 export async function learnerAudioUploadAction(formData: FormData) {
   if (!hasValidEnv) redirect("/dashboard");
 
@@ -173,4 +202,43 @@ export async function learnerAudioUploadAction(formData: FormData) {
   );
 
   redirect(`/phrases/${String(formData.get("phrase_id") ?? "")}`);
+}
+
+export async function moderateEntityAction(formData: FormData) {
+  if (!hasValidEnv) {
+    revalidatePath("/moderation");
+    return;
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/auth/sign-in");
+
+  await moderateEntity({
+    entityType: String(formData.get("entityType") ?? "") as "phrase" | "lesson" | "audio_recording",
+    entityId: String(formData.get("entityId") ?? ""),
+    action: String(formData.get("action") ?? "") as "approved" | "rejected" | "changes_requested",
+    reviewerUserId: user.id,
+    notes: String(formData.get("notes") ?? "") || undefined,
+  });
+
+  revalidatePath("/moderation");
+}
+
+export async function unsavePhraseAction(formData: FormData) {
+  if (!hasValidEnv) redirect("/favorites");
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/auth/sign-in");
+
+  await updatePhraseProgress(
+    { phrase_id: String(formData.get("phrase_id") ?? ""), is_saved: false },
+    user.id,
+  );
+  redirect("/favorites");
 }

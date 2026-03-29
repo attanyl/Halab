@@ -28,9 +28,19 @@ export function SignInCard() {
             Email me a magic link
           </Button>
         </form>
-        <p className="text-sm text-muted-foreground">
-          Need an account? <Link href="/auth/sign-up" className="font-medium text-foreground">Create one</Link>
-        </p>
+        <div className="space-y-2 text-sm text-muted-foreground">
+          <p>
+            <Link href="/auth/forgot-password" className="font-medium text-foreground">
+              Forgot password?
+            </Link>
+          </p>
+          <p>
+            Need an account?{" "}
+            <Link href="/auth/sign-up" className="font-medium text-foreground">
+              Create one
+            </Link>
+          </p>
+        </div>
       </CardContent>
     </Card>
   );

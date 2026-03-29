@@ -17,8 +17,26 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Lisan Halab",
-  description: "A community-first Aleppo Arabic learning platform MVP.",
+  title: {
+    default: "Lisan Halab — Aleppo Arabic for the Diaspora",
+    template: "%s | Lisan Halab",
+  },
+  description:
+    "Learn Aleppo Arabic through real phrases, native-speaker audio, and community-reviewed lessons. Built for diaspora learners, teachers, and contributors.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  openGraph: {
+    type: "website",
+    siteName: "Lisan Halab",
+    title: "Lisan Halab — Aleppo Arabic for the Diaspora",
+    description:
+      "Learn Aleppo Arabic through real phrases, native-speaker audio, and community-reviewed lessons.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lisan Halab — Aleppo Arabic for the Diaspora",
+    description:
+      "Learn Aleppo Arabic through real phrases, native-speaker audio, and community-reviewed lessons.",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

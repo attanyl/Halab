@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { SignUpCard } from "@/components/forms/auth-forms";
+
+export const metadata: Metadata = {
+  title: "Create Account",
+  description: "Join Lisan Halab as a learner or teacher to start preserving Aleppo Arabic.",
+};
 
 export default function SignUpPage() {
   return (
